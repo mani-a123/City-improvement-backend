@@ -19,6 +19,7 @@ export const createIssue = async (req, res) => {
             address,
             photo_urls
         });
+        req.io.emit('new-issue', issue);
         res.json(issue);
     } catch (err) {
         console.error("Create issue error:", err);
